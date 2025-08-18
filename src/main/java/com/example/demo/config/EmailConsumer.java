@@ -17,7 +17,7 @@ public class EmailConsumer {
         this.mailSender = mailSender;
     }
 
-    @KafkaListener(topics = "email-topic", groupId = "email-group")
+    @KafkaListener(topics = "${app.topic}", groupId = "${spring.kafka.consumer.group-id}")
     public void listen(String payload) {
         System.out.println("[EmailConsumer] received: " + payload);
 
